@@ -1,118 +1,210 @@
 # Project OverWatch
 
-A portable Raspberry Pi 3B+ cyberdeck for Linux experimentation, network diagnostics, offline knowledge access, and ESP32-based hardware telemetry.
+**Project OverWatch** is a portable Raspberry Pi 3B+ cyberdeck focused on a lightweight Linux workstation, offline knowledge access, network diagnostics, and an ESP32-S3 edge-telemetry platform.
 
-Project OverWatch is being built incrementally. The priority is a lightweight, stable base system first, followed by the custom interface, offline resources, and hardware integrations.
+The build is being developed in stages: establish a reliable base system, add the offline knowledge layer, build the OverWatch interface, and then integrate the displays and external hardware.
+
+> **Build principle:** preserve the known-good system. Avoid unnecessary changes to boot, display, storage, networking, swap, and ZRAM configuration. New components are marked complete only after they have been tested on the actual hardware.
+
+---
+
+## Current build status
+
+| Area | Current state |
+|---|---|
+| Raspberry Pi OS | Raspberry Pi OS Trixie, 64-bit (AArch64) |
+| Desktop | Wayland + labwc, with wf-panel-pi |
+| Main display | 5-inch HDMI display working |
+| Storage | 64 GB SanDisk High Endurance microSDXC |
+| ZRAM / swap | Existing configuration active; intentionally left unchanged |
+| Kiwix | Kiwix Tools 3.7.0 installed; ZIM library not yet populated |
+| ESP32-S3 | Planned integration |
+| Dual OLEDs | Planned integration |
+| OverWatch dashboard | Planned development |
+| GoodTFT driver integration | Deferred until the exact display/controller and driver path are confirmed |
 
 ## Hardware
 
-| Component | Specification | Status |
+| Component | Specification | Status / notes |
 |---|---|---|
-| Main board | Raspberry Pi 3B+ | In use |
-| RAM | 1 GB | In use |
-| Storage | 64 GB microSD card | In use |
+| Main board | Raspberry Pi 3 Model B+ | In use |
+| Memory | 1 GB RAM | Board specification |
+| Primary storage | 64 GB SanDisk High Endurance microSDXC | Current system card |
 | Main display | 5-inch HDMI display | Working |
-| Secondary displays | 2 × 0.96-inch I²C OLED displays | Planned |
-| Auxiliary board | ESP32-S3-WROOM-1-N16R8 | Planned |
-| Power source | 10,000 mAh power bank | Planned |
+| Secondary displays | 2 × 0.96-inch I²C OLED displays | Planned; roles to be assigned in the dashboard |
+| Edge controller | ESP32-S3-WROOM-1-N16R8 | Planned; USB-connected telemetry/sensing node |
+| Power | 10,000 mAh power bank, 5 V output | Project power source; final runtime and power arrangement to be documented |
+| Connectivity | On-board Wi-Fi and Ethernet; USB peripherals | Used as required |
 
-## Operating System and Desktop
+### microSD card
 
-- **Operating system:** Raspberry Pi OS (Debian 13 Trixie), 64-bit ARM.
-- **Architecture:** AArch64.
-- **Desktop:** Wayland with labwc and wf-panel-pi.
-- The desktop is intentionally kept lightweight for the Raspberry Pi 3B+'s 1 GB of RAM.
+**Current card:** [SanDisk High Endurance microSDXC 64 GB (Amazon India listing)](https://www.amazon.in/dp/B07P3D6Y5B)
 
-The current installation is the stable baseline. Changes to boot, display, storage, networking, swap, and ZRAM configuration should be made only when required and tested carefully.
+The project uses the SanDisk High Endurance range rather than a generic low-endurance card. This range is designed for sustained recording workloads and is available in 64 GB capacity. SanDisk lists up to 100 MB/s read and up to 40 MB/s write performance for this product family; actual performance depends on the host and conditions.
 
-## Software
+**Recommended replacement / spare-card criteria:**
+- Prefer a genuine **High Endurance** or **Max Endurance** microSD card for a system that performs regular writes.
+- Choose a reputable UHS-I card with an appropriate speed rating (at least U1/Class 10; U3/V30 is a useful higher-rated option).
+- SanDisk High Endurance and Samsung PRO Endurance are suitable product families to compare.
+- Buy from an authorised/reputable seller and verify the card's capacity and authenticity after purchase.
+- Keep a tested full-card image backup before major OS, boot, or storage changes.
 
-| Component | Purpose | Status |
+The card currently in use is the SanDisk model linked above. A Samsung card is an alternative recommendation, not the card currently installed.
+
+---
+
+## Operating system and desktop
+
+- **Distribution:** Raspberry Pi OS based on Debian GNU/Linux 13 (Trixie).
+- **Architecture:** 64-bit ARM (AArch64).
+- **Desktop session:** Wayland.
+- **Compositor/window manager:** labwc.
+- **Panel:** wf-panel-pi.
+- **Design goal:** a minimal, responsive desktop suitable for the Pi 3B+'s 1 GB RAM.
+
+The current installation has been updated and has passed repeated boot/use checks. The existing ZRAM and swap arrangement is working and is deliberately being preserved. No ZRAM redesign is planned while the system remains stable.
+
+## Software and services
+
+| Software / component | Purpose | Status |
 |---|---|---|
-| Kiwix Tools 3.7.0 | Local offline ZIM content server | Installed; library population pending |
-| Python | Scripting and application development | Part of software foundation |
-| Scapy | Network packet analysis and diagnostics | Planned/for project use |
-| ESP32 firmware | Edge telemetry and sensing | Planned |
-| OverWatch dashboard | System and network status interface | Planned |
+| Kiwix Tools 3.7.0 | Serve offline ZIM archives locally | Installed |
+| Kiwix library directory | Store offline ZIM archives | Created at `/srv/kiwix/library`; awaiting content |
+| Kiwix systemd unit | Manage Kiwix service | Created; final service test pending ZIM content |
+| Python | Automation and application development | Part of software foundation |
+| Scapy | Packet inspection and authorised network diagnostics | Intended project tool |
+| Network utilities | Network inspection and troubleshooting | Included in system/tooling plan |
+| ESP32-S3 firmware | Edge sensing and telemetry | Planned |
+| OverWatch dashboard | System, network and device status UI | Planned |
+| Kiwix ZIM library | Offline reference material | Planned downloads |
 
-## What's working
+### Kiwix offline knowledge base
 
-- [x] Raspberry Pi OS Trixie 64-bit installed.
-- [x] Lightweight labwc Wayland desktop configured.
-- [x] 5-inch main display working.
-- [x] System updates applied and baseline tested through repeated boots.
-- [x] Existing ZRAM and swap configuration retained.
-- [x] Kiwix Tools 3.7.0 installed.
-- [x] Kiwix library directory created at `/srv/kiwix/library`.
-- [x] OverWatch Kiwix launcher created at `/usr/local/bin/overwatch-kiwix-start`.
-- [x] Kiwix systemd unit created at `/etc/systemd/system/overwatch-kiwix.service`.
-- [x] Launcher adjusted to load individual `.zim` files from the library directory and handle an empty library without a restart loop.
-
-## In progress
-
-### Offline knowledge base
-
-Kiwix is installed and its service configuration is prepared. The library directory is currently awaiting ZIM archives.
-
-Planned content:
-
-- Wikipedia
-- Wiktionary
-- iFixit repair guides
-- Selected Stack Exchange communities
-- Medical reference material
-
-Library location:
+Kiwix Tools 3.7.0 is installed. The library directory is:
 
 ```text
 /srv/kiwix/library
 ```
 
-The intended local-only endpoint is:
+The intended local-only address is:
 
 ```text
 http://127.0.0.1:8080
 ```
 
-The endpoint will become useful once one or more valid ZIM files have been added and the Kiwix service is running. No offline content is included yet.
+Planned content collections:
 
-## What's next
+- Wikipedia
+- Wiktionary
+- iFixit repair guides
+- Selected Stack Exchange communities (for example, programming, Linux, electronics and system administration)
+- Medical reference material
 
+**Current limitation:** the ZIM archives have not yet been downloaded. The Kiwix server should be considered not yet operational as an offline library until valid ZIM files are present and the service has been tested with them. Archive editions will be selected according to their actual sizes and the available space on the 64 GB card.
+
+### Kiwix configuration paths
+
+| Item | Path |
+|---|---|
+| ZIM library directory | `/srv/kiwix/library` |
+| Launcher | `/usr/local/bin/overwatch-kiwix-start` |
+| systemd unit | `/etc/systemd/system/overwatch-kiwix.service` |
+| Local endpoint | `http://127.0.0.1:8080` |
+
+The launcher is intended to pass individual `.zim` files to `kiwix-serve`, rather than passing the library directory as if it were a ZIM file. The service configuration has been adjusted to avoid repeatedly restarting when the library is empty. Final validation remains pending.
+
+---
+
+## Display drivers and hardware references
+
+### GoodTFT / LCD-show
+
+- **Driver repository:** [goodtft/LCD-show on GitHub](https://github.com/goodtft/LCD-show)
+- **Installation guide:** [LCD-show Wiki](https://github.com/goodtft/LCD-show/wiki)
+
+The LCD-show repository contains different scripts for different display families and models, including selected 5-inch HDMI and GPIO-connected displays. The correct script depends on the exact display model, controller, interface and resolution.
+
+**Important:** do not run a driver script just because the display is 5 inches. Some scripts alter display, boot or rotation configuration and may conflict with the current working HDMI/Wayland setup. Confirm the display model and the matching GoodTFT instructions first. Driver installation is deferred until the hardware-integration stage.
+
+### Planned display roles
+
+| Display | Intended role | Status |
+|---|---|---|
+| 5-inch main display | Main OverWatch dashboard and applications | Working |
+| OLED 1 (0.96-inch I²C) | AI companion / system status | Planned |
+| OLED 2 (0.96-inch I²C) | Network connection and telemetry | Planned |
+
+---
+
+## Project milestones
+
+### Completed foundation
+- [x] Raspberry Pi OS Trixie 64-bit installed.
+- [x] Lightweight Wayland + labwc desktop configured.
+- [x] wf-panel-pi desktop panel configured.
+- [x] 5-inch main HDMI display working.
+- [x] System updated and baseline tested through repeated boots.
+- [x] Existing ZRAM and swap configuration retained without changes.
+- [x] Kiwix Tools 3.7.0 installed.
+- [x] Kiwix library directory created.
+- [x] Kiwix launcher and systemd unit created.
+- [x] Launcher corrected to load individual ZIM archives rather than treating the library directory as an archive.
+
+### In progress
 - [ ] Select ZIM editions that fit the available storage.
-- [ ] Download and verify the Wikipedia, Wiktionary, iFixit, Stack Exchange, and medical archives.
-- [ ] Start and test the Kiwix service with the downloaded archives.
+- [ ] Download and verify the planned offline knowledge archives.
+- [ ] Start and test Kiwix with real ZIM files.
+- [ ] Confirm Kiwix service behaviour after reboot.
+
+### Planned
 - [ ] Build the OverWatch system-monitoring dashboard.
+- [ ] Create the custom OverWatch desktop visual identity.
 - [ ] Establish USB communication between the Pi and ESP32-S3.
-- [ ] Develop ESP32 telemetry and connect it to the dashboard.
-- [ ] Integrate the two OLED displays.
-- [ ] Add GoodTFT support during the hardware integration phase.
-- [ ] Document hardware connections and wiring.
-- [ ] Test and document performance under load.
+- [ ] Develop ESP32 telemetry and sensing firmware.
+- [ ] Integrate the dual I²C OLED displays.
+- [ ] Confirm exact 5-inch display model and determine whether GoodTFT drivers are required.
+- [ ] Integrate the correct GoodTFT driver, if applicable, and test display/touch behaviour.
+- [ ] Document wiring, pin assignments and power requirements.
+- [ ] Test and document performance, thermals and power runtime.
 
-## Hardware and Build Notes
+---
 
-Photos, wiring diagrams, and component details will be added here as the build progresses.
+## Backup and recovery
 
-## Repository Structure
+A known-good full-card image has been created on a separate computer using Win32 Disk Imager. The compressed archive passed the 7-Zip integrity test and a SHA-256 checksum was generated.
+
+- Keep the compressed image and checksum together.
+- Keep another copy on a separate physical storage device when possible.
+- A successful archive test verifies the compressed archive, but a restore test on a spare microSD card is the stronger recovery check.
+- Before major system or driver changes, create a fresh backup.
+
+The exact backup filenames and backup date should be updated when a new baseline image is created.
+
+---
+
+## Repository structure
 
 ```text
 Project-Overwatch/
 ├── README.md
-├── docs/
-├── hardware/
-├── scripts/
-├── src/
-├── esp32/
-└── assets/
+├── docs/       # Build notes, setup guides and decisions
+├── hardware/   # Bill of materials, wiring and pinouts
+├── scripts/    # Installer, setup and maintenance scripts
+├── src/        # OverWatch dashboard and application source
+├── esp32/      # ESP32-S3 firmware and communication code
+└── assets/     # Images, icons, themes and project artwork
 ```
 
-Directories will be populated as the corresponding parts of the project are developed.
+Directories will be populated as the corresponding parts of the project are developed. Hardware-specific commands and configuration changes should be documented alongside the relevant guide or script.
 
-## Notes
+## Project constraints and design principles
 
-The Raspberry Pi 3B+ has limited memory and processing power, so keeping the system lightweight is an important part of this build.
-
-Features are marked complete only after they have been tested on the actual hardware. A package being installed does not mean its content library or hardware integration is complete.
+- Target hardware is a Raspberry Pi 3B+ with 1 GB RAM.
+- Keep background services and the desktop lightweight.
+- Preserve the stable OS and storage configuration unless a diagnosed issue requires a change.
+- Keep hardware integration model-specific; verify display controllers, GPIO pinouts and power requirements before connecting or installing drivers.
+- Use network diagnostic tools only on systems and networks where testing is authorised.
+- Mark a feature complete only after it has been tested on the actual hardware.
 
 ## License
 
