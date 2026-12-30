@@ -33,7 +33,7 @@ The build is being developed in stages: establish a reliable base system, add th
 | Main display | 5-inch HDMI display | Working |
 | Secondary displays | 2 × 0.96-inch I²C OLED displays | Planned; roles to be assigned in the dashboard |
 | Edge controller | ESP32-S3-WROOM-1-N16R8 | Planned; USB-connected telemetry/sensing node |
-| Power | 10,000 mAh power bank, 5 V output | Project power source; final runtime and power arrangement to be documented |
+| Power bank | Portronics POR-2814, 10,000 mAh | Identified from the device label; project power source, full-load runtime not yet measured |
 | Connectivity | On-board Wi-Fi and Ethernet; USB peripherals | Used as required |
 
 ### microSD card
@@ -50,6 +50,27 @@ The project uses the SanDisk High Endurance range rather than a generic low-endu
 - Keep a tested full-card image backup before major OS, boot, or storage changes.
 
 The card currently in use is the SanDisk model linked above. A Samsung card is an alternative recommendation, not the card currently installed.
+
+### Power bank
+
+**Current unit:** Portronics POR-2814, 10,000 mAh. Model and electrical ratings transcribed from the label on the user's power bank.
+
+| Label item | Printed specification |
+|---|---|
+| Brand | Portronics |
+| Model | POR-2814 |
+| Rated capacity | 10,000 mAh |
+| USB-C input | 5 V ⎓ 3 A; 9 V ⎓ 2 A; 12 V ⎓ 1.5 A |
+| USB-C output | 5 V ⎓ 3 A; 9 V ⎓ 2.22 A; 12 V ⎓ 1.67 A |
+| USB-A output | 5 V ⎓ 3 A; 9 V ⎓ 2 A; 12 V ⎓ 1.5 A |
+| Maximum combined USB-C + USB-A output | 5 V ⎓ 3 A |
+| Marked maximum output | 22.5 W max |
+| Manufacture date | 07/2025 (label: Month & Year of MFG 0725) |
+| Country of manufacture | India |
+
+The label's maximum-output figures are port capability ratings, not a guarantee that every output mode is available simultaneously. The printed combined-output limit is 5 V / 3 A when both USB-C and USB-A are used.
+
+**OverWatch power note:** the Raspberry Pi 3B+ power input is nominally 5 V and the recommended supply capability is 2.5 A. The power bank's USB-C label includes a 5 V / 3 A mode, but actual suitability depends on the cable, negotiated output mode, voltage drop, and the combined load from the display and peripherals. The complete cyberdeck runtime and stability under load have not yet been measured, so this is documented as the current power bank rather than a fully validated power solution.
 
 ### USB boot / test drive
 
