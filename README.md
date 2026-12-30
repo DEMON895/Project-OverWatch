@@ -30,7 +30,7 @@ The build is being developed in stages: establish a reliable base system, add th
 | Main board | Raspberry Pi 3 Model B+ | In use |
 | Memory | 1 GB RAM | Board specification |
 | Primary storage | 64 GB SanDisk High Endurance microSDXC | Current system card |
-| Main display | 5-inch HDMI display | Working |
+| Main display | ELECROW 5-inch HDMI LCD, 800×480, XPT2046 touch controller (PCB Rev 3.3) | Working; touch path/model-specific setup to be verified |
 | Secondary displays | 2 × Robocraze 0.96-inch 128×64 OLED modules (model TIFDP0001) | Two units specified by the project; exact interface/controller variant to be confirmed on arrival/inspection |
 | Edge controller | ESP32-S3-N16R8 development board | In hand; planned USB-connected telemetry/sensing node |
 | Power bank | Portronics POR-2814, 10,000 mAh | Identified from the device label; project power source, full-load runtime not yet measured |
@@ -50,6 +50,37 @@ The project uses the SanDisk High Endurance range rather than a generic low-endu
 - Keep a tested full-card image backup before major OS, boot, or storage changes.
 
 The card currently in use is the SanDisk model linked above. A Samsung card is an alternative recommendation, not the card currently installed.
+
+### Main display: ELECROW 5-inch HDMI LCD
+
+The rear PCB marking in the supplied photograph identifies this display as:
+
+- Manufacturer/brand marking: **ELECROW**
+- Board label: `5inch LCD Display`
+- Resolution: **800 × 480 pixels**
+- Touch controller marking: **XPT2046**
+- PCB revision: **Rev 3.3**
+- Video input: HDMI connector
+- Auxiliary power: micro-USB connector
+- Touch interface: XPT2046 resistive-touch controller, using the display board's GPIO/SPI touch connection when connected to a compatible Raspberry Pi header.
+- Backlight switch: ON/OFF switch visible on the PCB.
+
+| Item | Details |
+|---|---|
+| Display | ELECROW 5-inch LCD |
+| Resolution | 800 × 480 |
+| Video | HDMI |
+| Touch controller | XPT2046 |
+| PCB revision | Rev 3.3 |
+| Power connector | micro-USB (as visible on the board) |
+| GPIO connection | 40-pin Raspberry Pi header / touch interface |
+| Current status | HDMI display output working on OverWatch; touch functionality not yet separately confirmed |
+
+The display uses HDMI for video. The XPT2046 touch controller is a separate input path and should not be assumed to work merely because the picture appears. Verify touch operation and the relevant Linux input device separately.
+
+**Driver note:** the board is identified as ELECROW, not assumed to be a GoodTFT product. Do not run GoodTFT/LCD-show installation scripts on this display unless the exact board and driver compatibility are independently confirmed. Preserve the currently working HDMI configuration.
+
+Reference: [ELECROW 5-inch resistive touchscreen manual](https://manuals.plus/asin/B013JECYF2.pdf).
 
 ### Secondary OLED displays
 
@@ -219,7 +250,7 @@ The LCD-show repository contains different scripts for different display familie
 
 | Display | Intended role | Status |
 |---|---|---|
-| 5-inch main display | Main OverWatch dashboard and applications | Working |
+| ELECROW 5-inch HDMI LCD, 800×480 | Main OverWatch dashboard; resistive touch via XPT2046 | Display working; touch integration to be validated |
 | OLED 1 (Robocraze 0.96-inch 128×64 OLED) | AI companion / system status | Planned; interface to be verified |
 | OLED 2 (Robocraze 0.96-inch 128×64 OLED) | Network connection and telemetry | Planned; interface to be verified |
 
@@ -251,7 +282,8 @@ The LCD-show repository contains different scripts for different display familie
 - [ ] Establish USB communication between the Pi and ESP32-S3.
 - [ ] Develop ESP32 telemetry and sensing firmware.
 - [ ] Integrate the dual I²C OLED displays.
-- [ ] Confirm exact 5-inch display model and determine whether GoodTFT drivers are required.
+- [ ] Confirm ELECROW 5-inch display touch input and whether a separate XPT2046 configuration is needed.
+- [ ] Check whether any GoodTFT driver is actually applicable; do not install LCD-show scripts unless the board/driver match is verified.
 - [ ] Integrate the correct GoodTFT driver, if applicable, and test display/touch behaviour.
 - [ ] Document wiring, pin assignments and power requirements.
 - [ ] Test and document performance, thermals and power runtime.
