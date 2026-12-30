@@ -58,7 +58,12 @@ The card currently in use is the SanDisk model linked above. A Samsung card is a
 | Device | USB-A flash drive |
 | Reported usable capacity | Approximately 15 GB |
 | Project use | Raspberry Pi OS USB-boot and installation/testing media |
-| Identification | PCB photos show the marking `AU069XX-550P24`; retail brand and exact flash capacity are not identifiable from the PCB photos alone |
+| Linux block-device model | `Flash Disk` |
+| Reported block-device size | 15 GB |
+| USB identification | Alcor Micro Corp. Flash Drive, USB VID:PID `058f:6387` |
+| Filesystem / mount | exFAT, mounted at `/media/overwatch/320C-561A` in the captured system output |
+| PCB marking | `AU069XX-550P24` |
+| Retail brand | Not established by the available USB/PCB identification |
 
 This USB drive is separate from the 64 GB SanDisk microSD system card. It has been used for USB-boot testing. Do not treat it as the primary system storage or as a backup target without checking its actual capacity, filesystem and contents first.
 
