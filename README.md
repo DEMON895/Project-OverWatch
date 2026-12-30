@@ -21,7 +21,7 @@ The build is being developed in stages: establish a reliable base system, add th
 | ESP32-S3 | Planned integration |
 | Dual OLEDs | Planned integration |
 | OverWatch dashboard | Planned development |
-| GoodTFT driver integration | Deferred until the exact display/controller and driver path are confirmed |
+| TFT touch driver | goodtft/LCD-show repository; touchscreen confirmed working |
 
 ## Hardware
 
@@ -78,7 +78,7 @@ The rear PCB marking in the supplied photograph identifies this display as:
 
 The display uses HDMI for video and the XPT2046 controller for touch input. Both display output and touchscreen input have been confirmed working on the current OverWatch installation with the installed TFT drivers.
 
-**Driver note:** the board is identified as ELECROW, not assumed to be a GoodTFT product. Do not run GoodTFT/LCD-show installation scripts on this display unless the exact board and driver compatibility are independently confirmed. Preserve the currently working HDMI configuration.
+**Driver used:** [goodtft/LCD-show](https://github.com/goodtft/LCD-show). The user confirms that the touchscreen works with the TFT drivers from this repository. This is the known working driver source for the current build. The display itself is identified by its PCB marking as ELECROW; this does not necessarily mean the display was manufactured or branded by GoodTFT. Preserve the currently working setup. Record the exact installation script or commit used if available, so the setup can be reproduced later.
 
 Reference: [ELECROW 5-inch resistive touchscreen manual](https://manuals.plus/asin/B013JECYF2.pdf).
 
@@ -283,7 +283,7 @@ The LCD-show repository contains different scripts for different display familie
 - [ ] Develop ESP32 telemetry and sensing firmware.
 - [ ] Integrate the dual I²C OLED displays.
 - [x] Confirm ELECROW 5-inch display touch input; working with installed TFT drivers.
-- [ ] Check whether any GoodTFT driver is actually applicable; do not install LCD-show scripts unless the board/driver match is verified.
+- [x] Record goodtft/LCD-show as the driver repository used for the working touchscreen.
 - [ ] Integrate the correct GoodTFT driver, if applicable, and test display/touch behaviour.
 - [ ] Document wiring, pin assignments and power requirements.
 - [ ] Test and document performance, thermals and power runtime.
