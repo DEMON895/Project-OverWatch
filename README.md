@@ -32,7 +32,7 @@ The build is being developed in stages: establish a reliable base system, add th
 | Primary storage | 64 GB SanDisk High Endurance microSDXC | Current system card |
 | Main display | 5-inch HDMI display | Working |
 | Secondary displays | 2 × 0.96-inch I²C OLED displays | Planned; roles to be assigned in the dashboard |
-| Edge controller | ESP32-S3-WROOM-1-N16R8 | Planned; USB-connected telemetry/sensing node |
+| Edge controller | ESP32-S3-N16R8 development board | In hand; planned USB-connected telemetry/sensing node |
 | Power bank | Portronics POR-2814, 10,000 mAh | Identified from the device label; project power source, full-load runtime not yet measured |
 | Connectivity | On-board Wi-Fi and Ethernet; USB peripherals | Used as required |
 
@@ -50,6 +50,31 @@ The project uses the SanDisk High Endurance range rather than a generic low-endu
 - Keep a tested full-card image backup before major OS, boot, or storage changes.
 
 The card currently in use is the SanDisk model linked above. A Samsung card is an alternative recommendation, not the card currently installed.
+
+### ESP32-S3 edge controller
+
+**Board/module identification from the supplied photographs:**
+
+- Module marking: `ESP32-S3-N16R8`.
+- Module variant: ESP32-S3 with 16 MB flash and 8 MB octal PSRAM, according to the N16R8 designation.
+- Development-board features visible: two USB Type-C connectors, BOOT and RST buttons, onboard RGB LED, and two rows of GPIO header pins.
+- The board exposes labelled GPIO pins along both sides. Exact board manufacturer and retail model are not confirmed from the photographs.
+
+| Item | Details |
+|---|---|
+| Main module | ESP32-S3-N16R8 |
+| Flash | 16 MB (module designation) |
+| PSRAM | 8 MB octal (module designation) |
+| USB connectors | 2 × USB Type-C |
+| Buttons | BOOT and RST |
+| Indicator | Onboard RGB LED |
+| GPIO | Dual side header rows |
+| Project role | USB-connected edge sensing and telemetry node |
+| Integration status | Board identified; firmware and Pi communication not yet integrated |
+
+The two USB-C connectors appear to be separate board interfaces (commonly USB/OTG and USB-to-UART/COM on this class of development board). Confirm their exact routing from the board schematic or by checking the manufacturer's documentation before assigning programming, serial-console or power functions. Do not assume both connectors have identical capabilities.
+
+**Planned OverWatch responsibilities:** collect/process selected wireless-environment observations at the edge and send structured telemetry to the Raspberry Pi over USB. Firmware, supported sensing features, data format and GPIO assignments remain to be designed and tested.
 
 ### Power bank
 
