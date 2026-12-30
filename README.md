@@ -31,7 +31,7 @@ The build is being developed in stages: establish a reliable base system, add th
 | Memory | 1 GB RAM | Board specification |
 | Primary storage | 64 GB SanDisk High Endurance microSDXC | Current system card |
 | Main display | 5-inch HDMI display | Working |
-| Secondary displays | 2 × 0.96-inch I²C OLED displays | Planned; roles to be assigned in the dashboard |
+| Secondary displays | 2 × Robocraze 0.96-inch 128×64 OLED modules (model TIFDP0001) | Two units specified by the project; exact interface/controller variant to be confirmed on arrival/inspection |
 | Edge controller | ESP32-S3-N16R8 development board | In hand; planned USB-connected telemetry/sensing node |
 | Power bank | Portronics POR-2814, 10,000 mAh | Identified from the device label; project power source, full-load runtime not yet measured |
 | Connectivity | On-board Wi-Fi and Ethernet; USB peripherals | Used as required |
@@ -50,6 +50,28 @@ The project uses the SanDisk High Endurance range rather than a generic low-endu
 - Keep a tested full-card image backup before major OS, boot, or storage changes.
 
 The card currently in use is the SanDisk model linked above. A Samsung card is an alternative recommendation, not the card currently installed.
+
+### Secondary OLED displays
+
+**Selected module:** [Robocraze 0.96-inch OLED display, 128×64 (Amazon India, ASIN B07Q7VZ716)](https://www.amazon.in/dp/B07Q7VZ716). Two units are planned for the build.
+
+The product listing identifies the module as a 0.96-inch, 128×64-pixel OLED display (model `TIFDP0001`) and advertises I²C/IIC and SPI compatibility. The exact controller IC, fitted interface mode, pinout and I²C address must be confirmed from the physical modules or seller documentation before wiring.
+
+| Item | Details |
+|---|---|
+| Brand / listing | Robocraze |
+| Model | TIFDP0001 |
+| Quantity | 2 |
+| Display technology | OLED |
+| Diagonal size | 0.96 inch |
+| Resolution | 128 × 64 pixels |
+| Advertised interfaces | I²C / IIC / SPI |
+| Intended host | Raspberry Pi 3B+ |
+| Intended role 1 | AI companion / system status |
+| Intended role 2 | Network connection and telemetry |
+| Integration status | Selected; wiring and software integration pending |
+
+**Integration note:** do not assume the modules are configured for I²C just because that is the intended Raspberry Pi connection. Check the actual module pin labels and interface-selection pads/jumpers first. If both are I²C, check whether their addresses can be configured independently; two devices with the same fixed address may require an I²C multiplexer or a different bus arrangement. Confirm the controller (for example, SSD1306 or SH1106) before selecting a software library.
 
 ### ESP32-S3 edge controller
 
@@ -198,8 +220,8 @@ The LCD-show repository contains different scripts for different display familie
 | Display | Intended role | Status |
 |---|---|---|
 | 5-inch main display | Main OverWatch dashboard and applications | Working |
-| OLED 1 (0.96-inch I²C) | AI companion / system status | Planned |
-| OLED 2 (0.96-inch I²C) | Network connection and telemetry | Planned |
+| OLED 1 (Robocraze 0.96-inch 128×64 OLED) | AI companion / system status | Planned; interface to be verified |
+| OLED 2 (Robocraze 0.96-inch 128×64 OLED) | Network connection and telemetry | Planned; interface to be verified |
 
 ---
 
