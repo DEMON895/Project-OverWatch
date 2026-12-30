@@ -30,7 +30,7 @@ The build is being developed in stages: establish a reliable base system, add th
 | Main board | Raspberry Pi 3 Model B+ | In use |
 | Memory | 1 GB RAM | Board specification |
 | Primary storage | 64 GB SanDisk High Endurance microSDXC | Current system card |
-| Main display | ELECROW 5-inch HDMI LCD, 800×480, XPT2046 touch controller (PCB Rev 3.3) | Working; touch path/model-specific setup to be verified |
+| Main display | ELECROW 5-inch HDMI LCD, 800×480, XPT2046 touch controller (PCB Rev 3.3) | HDMI output and touchscreen working with installed TFT drivers |
 | Secondary displays | 2 × Robocraze 0.96-inch 128×64 OLED modules (model TIFDP0001) | Two units specified by the project; exact interface/controller variant to be confirmed on arrival/inspection |
 | Edge controller | ESP32-S3-N16R8 development board | In hand; planned USB-connected telemetry/sensing node |
 | Power bank | Portronics POR-2814, 10,000 mAh | Identified from the device label; project power source, full-load runtime not yet measured |
@@ -74,9 +74,9 @@ The rear PCB marking in the supplied photograph identifies this display as:
 | PCB revision | Rev 3.3 |
 | Power connector | micro-USB (as visible on the board) |
 | GPIO connection | 40-pin Raspberry Pi header / touch interface |
-| Current status | HDMI display output working on OverWatch; touch functionality not yet separately confirmed |
+| Current status | HDMI display output and touch input working on OverWatch with installed TFT drivers |
 
-The display uses HDMI for video. The XPT2046 touch controller is a separate input path and should not be assumed to work merely because the picture appears. Verify touch operation and the relevant Linux input device separately.
+The display uses HDMI for video and the XPT2046 controller for touch input. Both display output and touchscreen input have been confirmed working on the current OverWatch installation with the installed TFT drivers.
 
 **Driver note:** the board is identified as ELECROW, not assumed to be a GoodTFT product. Do not run GoodTFT/LCD-show installation scripts on this display unless the exact board and driver compatibility are independently confirmed. Preserve the currently working HDMI configuration.
 
@@ -250,7 +250,7 @@ The LCD-show repository contains different scripts for different display familie
 
 | Display | Intended role | Status |
 |---|---|---|
-| ELECROW 5-inch HDMI LCD, 800×480 | Main OverWatch dashboard; resistive touch via XPT2046 | Display working; touch integration to be validated |
+| ELECROW 5-inch HDMI LCD, 800×480 | Main OverWatch dashboard; resistive touch via XPT2046 | Display and touch working with installed TFT drivers |
 | OLED 1 (Robocraze 0.96-inch 128×64 OLED) | AI companion / system status | Planned; interface to be verified |
 | OLED 2 (Robocraze 0.96-inch 128×64 OLED) | Network connection and telemetry | Planned; interface to be verified |
 
@@ -282,7 +282,7 @@ The LCD-show repository contains different scripts for different display familie
 - [ ] Establish USB communication between the Pi and ESP32-S3.
 - [ ] Develop ESP32 telemetry and sensing firmware.
 - [ ] Integrate the dual I²C OLED displays.
-- [ ] Confirm ELECROW 5-inch display touch input and whether a separate XPT2046 configuration is needed.
+- [x] Confirm ELECROW 5-inch display touch input; working with installed TFT drivers.
 - [ ] Check whether any GoodTFT driver is actually applicable; do not install LCD-show scripts unless the board/driver match is verified.
 - [ ] Integrate the correct GoodTFT driver, if applicable, and test display/touch behaviour.
 - [ ] Document wiring, pin assignments and power requirements.
