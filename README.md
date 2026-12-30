@@ -53,9 +53,12 @@ The card currently in use is the SanDisk model linked above. A Samsung card is a
 
 ### USB boot / test drive
 
+**Build type:** partially self-assembled USB flash drive. The user started with a populated USB flash-drive PCB and components, then performed basic soldering/assembly. This is not documented as a fully custom-designed PCB or a bare-NAND/controller design.
+
 | Item | Details |
 |---|---|
-| Device | USB-A flash drive |
+| Device | Hand-assembled USB-A flash drive |
+| Assembly work | Basic soldering and physical assembly |
 | Reported usable capacity | Approximately 15 GB |
 | Project use | Raspberry Pi OS USB-boot and installation/testing media |
 | Linux block-device model | `Flash Disk` |
@@ -64,6 +67,8 @@ The card currently in use is the SanDisk model linked above. A Samsung card is a
 | Filesystem / mount | exFAT, mounted at `/media/overwatch/320C-561A` in the captured system output |
 | PCB marking | `AU069XX-550P24` |
 | Retail brand | Not established by the available USB/PCB identification |
+
+The PCB already carried its main components; the project work documented here is the user's basic soldering and assembly rather than fabrication of the controller or NAND circuitry from individual bare components. The USB identifiers describe the detected controller/device vendor, not necessarily the retail brand or the person who assembled the drive.
 
 This USB drive is separate from the 64 GB SanDisk microSD system card. It has been used for USB-boot testing. Do not treat it as the primary system storage or as a backup target without checking its actual capacity, filesystem and contents first.
 
