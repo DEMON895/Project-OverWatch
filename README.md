@@ -78,7 +78,21 @@ The rear PCB marking in the supplied photograph identifies this display as:
 
 The display uses HDMI for video and the XPT2046 controller for touch input. Both display output and touchscreen input have been confirmed working on the current OverWatch installation with the installed TFT drivers.
 
-**Driver used:** [goodtft/LCD-show](https://github.com/goodtft/LCD-show). The user confirms that the touchscreen works with the TFT drivers from this repository. This is the known working driver source for the current build. The display itself is identified by its PCB marking as ELECROW; this does not necessarily mean the display was manufactured or branded by GoodTFT. Preserve the currently working setup. Record the exact installation script or commit used if available, so the setup can be reproduced later.
+**Driver used:** [goodtft/LCD-show](https://github.com/goodtft/LCD-show). The user confirms that the touchscreen works with this repository's TFT drivers. The display itself is identified by its PCB marking as ELECROW; this does not mean the display was manufactured or branded by GoodTFT.
+
+**Known working installation sequence reported for OverWatch:**
+
+```bash
+sudo rm -rf LCD-show
+git clone https://github.com/goodtft/LCD-show.git
+chmod -R 755 LCD-show
+cd LCD-show/
+sudo ./LCD5-show
+```
+
+The `LCD5-show` script is the specific script the user reports running successfully for this display. The exact repository commit used during installation has not been recorded.
+
+**Caution when reproducing:** `sudo rm -rf LCD-show` permanently removes a directory named `LCD-show` from the current working directory. Only run it when that is the intended old driver checkout. For a fresh installation, cloning into a new directory avoids deleting an existing folder. The driver script can modify display-related system configuration, so preserve a known-good backup and do not rerun it unnecessarily on the working installation.
 
 Reference: [ELECROW 5-inch resistive touchscreen manual](https://manuals.plus/asin/B013JECYF2.pdf).
 
@@ -284,7 +298,7 @@ The LCD-show repository contains different scripts for different display familie
 - [ ] Integrate the dual I²C OLED displays.
 - [x] Confirm ELECROW 5-inch display touch input; working with installed TFT drivers.
 - [x] Record goodtft/LCD-show as the driver repository used for the working touchscreen.
-- [ ] Integrate the correct GoodTFT driver, if applicable, and test display/touch behaviour.
+- [x] Install the GoodTFT LCD-show driver using `LCD5-show`; confirm HDMI display and XPT2046 touch operation.
 - [ ] Document wiring, pin assignments and power requirements.
 - [ ] Test and document performance, thermals and power runtime.
 
