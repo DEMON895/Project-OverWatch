@@ -51,6 +51,17 @@ The project uses the SanDisk High Endurance range rather than a generic low-endu
 
 The card currently in use is the SanDisk model linked above. A Samsung card is an alternative recommendation, not the card currently installed.
 
+### USB boot / test drive
+
+| Item | Details |
+|---|---|
+| Device | USB-A flash drive |
+| Reported usable capacity | Approximately 15 GB |
+| Project use | Raspberry Pi OS USB-boot and installation/testing media |
+| Identification | PCB photos show the marking `AU069XX-550P24`; retail brand and exact flash capacity are not identifiable from the PCB photos alone |
+
+This USB drive is separate from the 64 GB SanDisk microSD system card. It has been used for USB-boot testing. Do not treat it as the primary system storage or as a backup target without checking its actual capacity, filesystem and contents first.
+
 ---
 
 ## Operating system and desktop
